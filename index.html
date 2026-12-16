@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
-  <title>CRIMSON — بوابة الإدارة والعمليات التكتيكية</title>
+  <title>بوابة CRIMSON</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Cinzel:wght@700;900&family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
   <style>
@@ -148,6 +148,7 @@
       inset: 0;
       background-color: #000000;
       z-index: 9999;
+      display: flex;
       align-items: center;
       justify-content: center;
       overflow: hidden;
@@ -323,11 +324,15 @@
 </head>
 <body class="antialiased selection:bg-[#756b61] selection:text-white">
 
-  <div id="intro-screen" class="hidden flex">
+  <div id="intro-screen" class="hidden">
     <video id="intro-video" muted autoplay playsinline webkit-playsinline preload="auto"></video>
+    <button type="button" id="skip-intro-btn"
+      class="fixed top-5 left-5 z-10 bg-black/75 hover:bg-[#1e1b18] text-[#f7f4f0] border border-[#9c8f83]/45 px-4 py-2 rounded-xl text-xs font-extrabold cursor-pointer transition">
+      تخطي
+    </button>
   </div>
 
-    <div id="gate-screen" class="hidden min-h-screen flex items-center justify-center p-4 sm:p-6">
+  <div id="gate-screen" class="hidden min-h-screen flex items-center justify-center p-4 sm:p-6">
     <div class="w-full max-w-md glass-panel glass-taupe-glow rounded-3xl p-8 sm:p-11 relative overflow-hidden">
       <div class="absolute inset-x-0 top-0 h-[1px] bg-gradient-to-r from-transparent via-[#b8aba0]/75 to-transparent"></div>
       <div class="absolute -top-24 left-1/2 -translate-x-1/2 w-64 h-48 bg-[#85796e]/20 blur-3xl pointer-events-none"></div>
@@ -343,7 +348,7 @@
           </svg>
         </div>
         <h1 class="text-3xl sm:text-4xl font-black brand-title text-[#f7f4f0] tracking-[0.28em]">CRIMSON</h1>
-        <p class="text-[#a89b8e] text-xs mt-2.5 font-semibold tracking-wider en">Mystery Town Tactical Network</p>
+        <p class="text-[#a89b8e] text-xs mt-2.5 font-semibold tracking-wider en">بوابة CRIMSON</p>
       </div>
       <div class="space-y-4">
         <button type="button" id="enter-as-visitor-btn" class="w-full btn-taupe font-extrabold py-4 rounded-2xl text-sm cursor-pointer">
@@ -394,7 +399,7 @@
         </div>
 
         <h1 class="text-3xl sm:text-4xl font-black brand-title text-[#f7f4f0] tracking-[0.28em]">CRIMSON</h1>
-        <p class="text-[#a89b8e] text-xs mt-2.5 font-semibold tracking-wider en">Mystery Town Tactical Network</p>
+        <p class="text-[#a89b8e] text-xs mt-2.5 font-semibold tracking-wider en">بوابة CRIMSON</p>
       </div>
 
       <form id="login-form" class="space-y-5" autocomplete="off">
@@ -420,7 +425,6 @@
         <button type="button" id="back-to-gate-btn" class="w-full bg-[#181513]/80 hover:bg-[#24201c] text-[#a89b8e] hover:text-white border border-[#a89b8e]/15 font-bold py-3 rounded-2xl text-xs cursor-pointer transition">
           العودة لاختيار (زائر / فرد)
         </button>
-
       </form>
     </div>
   </div>
@@ -441,7 +445,7 @@
             </div>
             <div class="min-w-0">
               <span class="text-lg sm:text-xl font-black brand-title text-[#f7f4f0] leading-none block truncate">CRIMSON</span>
-              <span id="portal-subtitle-display" class="text-[11px] text-[#a89b8e] en block mt-1 truncate">Mystery Town Tactical Network</span>
+              <span id="portal-subtitle-display" class="text-[11px] text-[#a89b8e] block mt-1 truncate">بوابة CRIMSON</span>
             </div>
           </div>
 
@@ -595,7 +599,6 @@
                     class="w-full tactical-input rounded-xl px-3.5 py-2.5 text-xs en text-left" />
                 </div>
               </div>
-              </div>
             </div>
 
             <div>
@@ -610,7 +613,6 @@
                 <button type="button" data-add-hours="10" class="quick-hour-btn bg-[#181513]/95 hover:bg-[#26221e] border border-[#a89b8e]/[0.14] hover:border-[#9c8f83] text-[#e6dcd2] py-2.5 rounded-xl text-xs font-extrabold en cursor-pointer transition">+10h</button>
               </div>
 
-              <!-- العداد الأسبوعي للساعات وزر التجديد -->
               <div class="mt-3.5 bg-[#12100e] border border-[#9c8f83]/30 rounded-2xl p-3.5 flex items-center justify-between gap-3">
                 <div>
                   <div class="text-[11px] font-bold text-[#a89b8e]">العداد الأسبوعي</div>
@@ -807,8 +809,8 @@
             </div>
             <div>
               <label class="block text-xs font-bold text-[#a89b8e] mb-1.5">العنوان الفرعي تحت شعار <span class="en">CRIMSON</span></label>
-              <input type="text" id="portal-subtitle-input" value="Mystery Town Tactical Network"
-                class="w-full tactical-input rounded-xl px-3.5 py-2.5 text-sm en text-left" />
+              <input type="text" id="portal-subtitle-input" value="بوابة CRIMSON"
+                class="w-full tactical-input rounded-xl px-3.5 py-2.5 text-sm" />
             </div>
           </div>
           <button type="button" id="save-portal-settings-btn" class="btn-taupe font-bold px-5 py-2.5 rounded-xl text-xs cursor-pointer">
@@ -816,7 +818,6 @@
           </button>
         </div>
       </section>
-
 
       <section id="section-rules" class="tab-section hidden space-y-6">
         <div class="flex flex-wrap items-center justify-between gap-3">
@@ -827,7 +828,6 @@
         </div>
 
         <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
-          <!-- قسم قوانين العصابة -->
           <div class="glass-panel glass-taupe-glow rounded-3xl p-6 sm:p-7 flex flex-col justify-between space-y-5 relative overflow-hidden">
             <div class="absolute inset-x-0 top-0 h-[1px] bg-gradient-to-r from-transparent via-[#b8aba0]/65 to-transparent"></div>
             <div class="space-y-4">
@@ -851,7 +851,6 @@
             </div>
           </div>
 
-          <!-- قسم تعليمات العصابة -->
           <div class="glass-panel glass-taupe-glow rounded-3xl p-6 sm:p-7 flex flex-col justify-between space-y-5 relative overflow-hidden">
             <div class="absolute inset-x-0 top-0 h-[1px] bg-gradient-to-r from-transparent via-[#b8aba0]/65 to-transparent"></div>
             <div class="space-y-4">
@@ -989,7 +988,6 @@
             <button type="button" data-modal-add-hours="10" class="modal-hour-btn bg-[#181513] hover:bg-[#26221e] border border-[#a89b8e]/20 text-[#e6dcd2] py-1.5 rounded-lg text-[11px] font-extrabold en cursor-pointer transition">+10h</button>
           </div>
 
-          <!-- العداد الأسبوعي في نافذة العضو لمراقب الساعات والقيادة -->
           <div class="bg-[#141210] border border-[#9c8f83]/30 rounded-xl p-3 flex items-center justify-between gap-2">
             <div>
               <div class="text-[11px] font-bold text-[#a89b8e]">العداد الأسبوعي</div>
@@ -1497,7 +1495,7 @@
     }
 
     function getPortalSettings() {
-      return JSON.parse(localStorage.getItem(SETTINGS_KEY) || '{"announcement":"","subtitle":"Mystery Town Tactical Network","introVideoUrl":"","tacticalMapUrl":"","tacticalMapW":2400,"tacticalMapH":3200}');
+      return JSON.parse(localStorage.getItem(SETTINGS_KEY) || '{"announcement":"","subtitle":"بوابة CRIMSON","introVideoUrl":"","tacticalMapUrl":"","tacticalMapW":2400,"tacticalMapH":3200}');
     }
 
     function savePortalSettingsLocal(settings) {
@@ -1548,7 +1546,10 @@
         db = getFirestore(app);
         storage = getStorage(app);
 
-        await signInAnonymously(auth);
+        await Promise.race([
+          signInAnonymously(auth),
+          new Promise((_, reject) => setTimeout(() => reject(new Error('auth-timeout')), 5000))
+        ]);
 
         const colRef = collection(db, 'artifacts', appId, 'public', 'data', 'crimson_members');
         onSnapshot(colRef, (snap) => {
@@ -1598,17 +1599,23 @@
       const introScreen = document.getElementById('intro-screen');
       const videoEl = document.getElementById('intro-video');
       const loginScreen = document.getElementById('login-screen');
+      const skipBtn = document.getElementById('skip-intro-btn');
 
       let settled = false;
+      let safetyTimer = null;
       const finishIntro = () => {
         if (settled) return;
         settled = true;
+        if (safetyTimer) clearTimeout(safetyTimer);
         introScreen.style.opacity = '0';
         setTimeout(() => {
           introScreen.classList.add('hidden');
+          introScreen.style.opacity = '1';
           checkExistingSession();
-        }, 320);
+        }, 220);
       };
+
+      skipBtn.addEventListener('click', finishIntro, { once: true });
 
       const savedId = sessionStorage.getItem(SESSION_KEY);
       if (savedId && getMembers().some((m) => m.id === savedId)) {
@@ -1645,73 +1652,32 @@
         videoEl.src = videoSourceUrl;
         videoEl.load();
 
-        const unlockAudio = () => {
-          try {
-            videoEl.muted = false;
-            videoEl.removeAttribute('muted');
-          } catch (e) {}
-        };
-        introScreen.addEventListener('pointerdown', unlockAudio, { once: true });
-        introScreen.addEventListener('touchstart', unlockAudio, { once: true });
-
-        let hasStartedPlaying = false;
-        let safetyTimer = null;
-
-        const armSafetyTimer = () => {
+        const armSafetyTimer = (sec = 8) => {
           if (safetyTimer) clearTimeout(safetyTimer);
-          const dur = Number.isFinite(videoEl.duration) && videoEl.duration > 0 ? videoEl.duration : 25;
           safetyTimer = setTimeout(() => {
             finishIntro();
-          }, Math.ceil((dur + 4) * 1000));
+          }, Math.ceil(sec * 1000));
         };
 
         videoEl.addEventListener('loadedmetadata', () => {
-          armSafetyTimer();
+          const dur = Number.isFinite(videoEl.duration) && videoEl.duration > 0 ? Math.min(videoEl.duration + 2, 20) : 8;
+          armSafetyTimer(dur);
         }, { once: true });
 
         videoEl.addEventListener('playing', () => {
-          hasStartedPlaying = true;
-          armSafetyTimer();
-        });
-
-        videoEl.addEventListener('waiting', () => {
-          if (!videoEl.paused && videoEl.readyState < 3) {
-            videoEl.play().catch(() => {});
-          }
-        });
-
-        videoEl.addEventListener('ended', () => {
-          if (safetyTimer) clearTimeout(safetyTimer);
-          finishIntro();
+          const dur = Number.isFinite(videoEl.duration) && videoEl.duration > 0 ? Math.min(videoEl.duration + 2, 20) : 8;
+          armSafetyTimer(dur);
         }, { once: true });
 
-        videoEl.addEventListener('error', () => {
-          if (hasStartedPlaying && videoEl.currentTime > 0 && !videoEl.ended) {
-            const resumeAt = videoEl.currentTime;
-            videoEl.load();
-            videoEl.addEventListener('loadedmetadata', () => {
-              try { videoEl.currentTime = resumeAt; } catch (e) {}
-              videoEl.play().catch(() => {
-                if (safetyTimer) clearTimeout(safetyTimer);
-                finishIntro();
-              });
-            }, { once: true });
-            return;
-          }
-          if (safetyTimer) clearTimeout(safetyTimer);
-          finishIntro();
-        });
+        videoEl.addEventListener('ended', finishIntro, { once: true });
+        videoEl.addEventListener('error', finishIntro, { once: true });
 
-        armSafetyTimer();
+        armSafetyTimer(5);
 
         const playAttempt = videoEl.play();
         if (playAttempt !== undefined) {
           playAttempt.catch(() => {
-            videoEl.muted = true;
-            videoEl.play().catch(() => {
-              if (safetyTimer) clearTimeout(safetyTimer);
-              finishIntro();
-            });
+            finishIntro();
           });
         }
       } catch (e) {
@@ -1813,7 +1779,7 @@
 
       const settings = getPortalSettings();
       const subEl = document.getElementById('portal-subtitle-display');
-      if (subEl && settings.subtitle) subEl.textContent = settings.subtitle;
+      if (subEl) subEl.textContent = settings.subtitle || 'بوابة CRIMSON';
       document.getElementById('portal-announcement-bar').classList.add('hidden');
 
       document.querySelector('[data-tab="profile"]').classList.add('hidden');
@@ -1880,7 +1846,7 @@
       const settings = getPortalSettings();
       const subEl = document.getElementById('portal-subtitle-display');
       const annBar = document.getElementById('portal-announcement-bar');
-      if (subEl && settings.subtitle) subEl.textContent = settings.subtitle;
+      if (subEl) subEl.textContent = settings.subtitle || 'بوابة CRIMSON';
       if (annBar) {
         if (settings.announcement && settings.announcement.trim()) {
           annBar.textContent = settings.announcement.trim();
@@ -1981,7 +1947,7 @@
       if (isTechAdmin) {
         const settings = getPortalSettings();
         document.getElementById('portal-announcement-input').value = settings.announcement || '';
-        document.getElementById('portal-subtitle-input').value = settings.subtitle || 'Mystery Town Tactical Network';
+        document.getElementById('portal-subtitle-input').value = settings.subtitle || 'بوابة CRIMSON';
       }
 
       renderMembersGrid();
@@ -2054,10 +2020,6 @@
                 ${ytHref ? `<span class="px-2 py-0.5 rounded-md text-[10px] font-black en bg-red-500/20 text-red-300 border border-red-400/45 backdrop-blur-md">YouTube</span>` : ''}
                 ${ttHref ? `<span class="px-2 py-0.5 rounded-md text-[10px] font-black en bg-zinc-200/15 text-zinc-100 border border-zinc-300/35 backdrop-blur-md">TikTok</span>` : ''}
                 ${scHref ? `<span class="px-2 py-0.5 rounded-md text-[10px] font-black en bg-yellow-400/20 text-yellow-200 border border-yellow-300/45 backdrop-blur-md">Snapchat</span>` : ''}
-              </div>
-            ` : ''}
-                ${xHref ? `<span class="px-2 py-0.5 rounded-md text-[10px] font-black en bg-[#f5ebe0]/15 text-[#f5ebe0] border border-[#f5ebe0]/30 backdrop-blur-md">X</span>` : ''}
-                ${extraHref ? `<span class="px-2 py-0.5 rounded-md text-[10px] font-black en bg-[#85796e]/30 text-[#ebe4dc] border border-[#b8aba0]/40 backdrop-blur-md">LINK</span>` : ''}
               </div>
             ` : ''}
           </div>
@@ -2574,8 +2536,8 @@
         kickUrl: '',
         twitterUrl: '',
         youtubeUrl: '',
-            tiktokUrl: '',
-            snapchatUrl: '',
+        tiktokUrl: '',
+        snapchatUrl: '',
         hours,
         weeklyBaseHours: hours,
         lastUpdated: new Date().toISOString().slice(0, 16).replace('T', ' '),
@@ -2683,7 +2645,7 @@
     document.getElementById('save-portal-settings-btn').addEventListener('click', async () => {
       const settings = getPortalSettings();
       settings.announcement = document.getElementById('portal-announcement-input').value.trim();
-      settings.subtitle = document.getElementById('portal-subtitle-input').value.trim() || 'Mystery Town Tactical Network';
+      settings.subtitle = document.getElementById('portal-subtitle-input').value.trim() || 'بوابة CRIMSON';
       savePortalSettingsLocal(settings);
       await syncSettingsToCloud(settings);
       applyPortalSettingsUI();
